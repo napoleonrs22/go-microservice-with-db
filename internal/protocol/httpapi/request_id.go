@@ -1,3 +1,3 @@
 package httpapi
 
-const RequestIDHeader = "RequestID"
+const RequestIDHeader = "Request-ID"
