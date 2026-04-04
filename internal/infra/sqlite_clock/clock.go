@@ -24,10 +24,24 @@ func (c *SQLiteClock) getTimeFromCurrentTimestamp() time.Time {
 
 }
 
+func (c *SQLiteClock) getUnixSeconds() int64 {
+	var unix int64
+	// select cast(strftime("%s",'now') as integer);
+	if err := c.db.QueryRow(`SELECT CAST (strftime("%s",'now') AS INTEGER);`).Scan(&unix); err != nil {
+
+		panic(err)
+	}
+	return unix
+
+}
+
+
 func (c *SQLiteClock) NowUnix() int64 {
 
-	t:= c.getTimeFromCurrentTimestamp()
-	return t.UTC().Unix()
+	// t:= c.getTimeFromCurrentTimestamp()
+	// return t.UTC().Unix()
+	return  c.getUnixSeconds()
+	
 }
 
 
