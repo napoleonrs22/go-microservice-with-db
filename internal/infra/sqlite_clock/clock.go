@@ -11,7 +11,7 @@ type SQLiteClock struct{
 
 func (c *SQLiteClock) getTimeFromCurrentTimestamp() time.Time {
 	var ts string
-	if err := c.db.QueryRow(`SELECT CURRENT_TIMESTAMPT;`).Scan(&ts); err != nil {
+	if err := c.db.QueryRow(`SELECT CURRENT_TIMESTAMP;`).Scan(&ts); err != nil {
 
 		panic(err)
 	}
