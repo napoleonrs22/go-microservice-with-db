@@ -11,7 +11,8 @@ func RequestIDMiddleware(genId domain.IDGenerator) func(http.Handler) http.Handl
 		return  http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			requestID := genId.NewID()
 			w.Header().Set(RequestIDHeader, requestID)
-			next.ServeHTTP(w,r)
+			ctx := WithRequestIDContext(r.Context(), requestID)
+			next.ServeHTTP(w,r.WithContext(ctx))
 		})
 	}
 
